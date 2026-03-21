@@ -1,0 +1,73 @@
+[
+  {
+    "type": "mc",
+    "text": "(7 points) Which keyword is essential within a class definition in Python?",
+    "options": ["def", "class", "return", "self"],
+    "answer": "self"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) Python is a _____ programming language.",
+    "options": ["interpreted", "compiled", "assembled", "machine"],
+    "answer": "interpreted"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) Which datatype can not contain duplicate values in Python?",
+    "options": ["list", "tuple", "set", "dict"],
+    "answer": "set"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points)Which one is an invalid variable name in Python?",
+    "options": ["my_var", "var123%", "var_123", "var123"],
+    "answer": "var123%"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points)Which one is a valid class name?",
+    "options": ["MyClass", "my_class", "myClass", "my_Class"],
+    "answer": "MyClass"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) A function must have a return statement?",
+    "options": ["False", "True", "Not sure", "case by case"],
+    "answer": "False"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) A class can extend another class, this is an example of?",
+    "options": ["Inheritance", "Encapsulation", "Polymorphism", "Abstraction"],
+    "answer": "Inheritance"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) Which function is used to read a file in Python?",
+    "options": ["read()", "open()", "load()", "import()"],
+    "answer": "read()"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) The difference between a list and a tuple in Python is that:",
+    "options": ["Lists are mutable, tuples are immutable", "Tuples are mutable, lists are immutable", "Both are mutable", "Both are immutable"],
+    "answer": "Lists are mutable, tuples are immutable"
+  },
+  {
+    "type": "mc",
+    "text": "(7 points) Which one is not a valid way to define an object?",
+    "options": ["s = 'hello'", "s = None", "s = Car()", "s = [1, 2, 3]"],
+    "answer": "s = None"
+  },
+
+  {
+    "type": "sa",
+    "text": " my_list is a list of numbers. Write a function to change elements' value to 20 if it's greater than 20. (12 points)",
+    "minWords": 10
+  },
+  {
+    "type": "sa",
+    "text": "Define a class name SmartList that has a method called 'sum' that returns the sum of all elements in the list and a method called 'max' that returns the maximum value in the list. (18 points)",
+    "minWords": 10
+  }
+]

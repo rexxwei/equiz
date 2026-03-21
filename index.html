@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eQuiz — Skill Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sending overlay -->
+<div class="sending-overlay" id="sending-overlay">
+  <div class="sending-spinner"></div>
+  <p>Sending results…</p>
+</div>
+
+<!-- Paste blocker notification -->
+<div class="paste-blocked" id="paste-toast">⛔ Pasting is not allowed in this quiz</div>
+
+<!-- Timer warning notification -->
+<div class="paste-blocked" id="timer-toast">⏳ 30 seconds remaining</div>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    eQuiz
+  </div>
+  <div class="timer-wrap" id="timer-wrap" style="display:none">
+    <span class="timer-icon">⏱</span>
+    <span id="timer-display">00:00</span>
+  </div>
+</header>
+
+<!-- Progress bar -->
+<div class="progress-bar-outer">
+  <div class="progress-bar-inner" id="progress-bar"></div>
+</div>
+
+<div class="container">
+
+  <!-- ── Intro Screen ── -->
+  <div id="intro-screen">
+    <!-- <div class="intro-badge">📚 Student Assessment</div> -->
+    <h1>Ready to<br><span>Test Your</span><br> Python Skills?</h1>
+    <p>Answer all questions carefully. <br>You may navigate between questions before submitting.</p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <span class="val" id="meta-questions">8</span>
+        <span class="lbl">Questions</span>
+      </div>
+      <div class="meta-card">
+        <span class="val" id="meta-minutes">10</span>
+        <span class="lbl">Minutes</span>
+      </div>
+      <div class="meta-card">
+        <span class="val">2</span>
+        <span class="lbl">Types</span>
+      </div>
+    </div>
+
+    <!-- Student info fields -->
+    <div class="intro-fields">
+      <div class="field-group">
+        <label>Your Name</label>
+        <input type="text" id="student-name" placeholder="e.g. Jane Smith" autocomplete="name">
+        <span class="field-error" id="name-error"></span>
+      </div>
+      <div class="field-group">
+        <label>Your Email</label>
+        <input type="email" id="student-email" placeholder="e.g. jane@school.edu" autocomplete="email">
+        <span class="field-error" id="email-error"></span>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">
+      Start
+    </button>
+  </div>
+
+  <!-- ── Quiz Screen ── -->
+  <div id="quiz-screen">
+    <!-- Question header -->
+    <div class="question-header" id="q-header">
+      <span class="q-num" id="q-num-label">1 / 8</span>
+      <span class="q-type-badge mc" id="q-type-badge">Multiple Choice</span>
+    </div>
+
+    <!-- Question card -->
+    <div class="question-card" id="q-card">
+      <h2 id="q-text"></h2>
+      <div id="q-body"></div>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="nav-buttons">
+      <button class="btn-secondary" id="btn-prev" onclick="navigate(-1)">← Previous</button>
+      <button class="btn-secondary" id="btn-next" onclick="navigate(1)">Next →</button>
+    </div>
+
+    <!-- Dot nav -->
+    <div class="dot-nav" id="dot-nav"></div>
+
+    <!-- Submit section (shown when on last question or explicitly) -->
+    <div class="submit-section" id="submit-section">
+      <h3>Ready to submit?</h3>
+      <p>Review your answers above before submitting. You cannot change them after.</p>
+      <div class="unanswered-warn" id="unanswered-warn" style="display:none">
+        ⚠ <span id="unanswered-count"></span> question(s) unanswered
+      </div>
+      <button class="btn-submit" onclick="submitQuiz()">Submit</button>
+    </div>
+  </div>
+
+  <!-- ── Result Screen ── -->
+  <div id="result-screen">
+    <div class="score-ring">
+      <svg viewBox="0 0 140 140" width="160" height="160">
+        <circle class="ring-bg" cx="70" cy="70" r="65"/>
+        <circle class="ring-fill" id="score-ring-fill" cx="70" cy="70" r="65"/>
+      </svg>
+      <div class="score-text">
+        <span class="pct" id="score-pct">—</span>
+        <span class="lbl">Score</span>
+      </div>
+    </div>
+
+    <h2 id="result-title">Quiz Complete!</h2>
+    <p class="sub" id="result-sub"></p>
+    <p style="font-family:'DM Mono',monospace;font-size:.8rem;color:var(--muted);margin-top:-.5rem;margin-bottom:2rem" id="result-student-info"></p>
+
+    <div class="result-stats">
+      <div class="result-stat">
+        <span class="val c" id="stat-correct">—</span>
+        <span class="lbl">Correct</span>
+      </div>
+      <div class="result-stat">
+        <span class="val w" id="stat-incorrect">—</span>
+        <span class="lbl">Wrong</span>
+      </div>
+      <div class="result-stat">
+        <span class="val n" id="stat-time">—</span>
+        <span class="lbl">Time</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="resetQuiz()" style="margin-bottom:2rem">↺ Retake Quiz</button>
+
+    <div class="review-list" id="review-list"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
