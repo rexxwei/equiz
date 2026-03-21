@@ -248,6 +248,7 @@
   </div>
 
   <script>
+    const API_BASE = `${location.protocol}//${location.hostname}:5000`;
     const listEl = document.getElementById('list');
     const detailEl = document.getElementById('detail');
     const statusEl = document.getElementById('status');
@@ -323,7 +324,7 @@
       detailEl.innerHTML = '<p style="color:var(--muted);">Loading…</p>';
 
       try {
-        const res = await fetch(`http://localhost:5000/submissions/${encodeURIComponent(filename)}`);
+        const res = await fetch(`${API_BASE}/submissions/${encodeURIComponent(filename)}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
 
@@ -431,7 +432,7 @@
       setStatus('Loading submissions…');
       detailEl.style.display = 'none';
       try {
-        const res = await fetch('http://localhost:5000/submissions');
+        const res = await fetch(`${API_BASE}/submissions`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         submissions = await res.json();
         setStatus(`Loaded ${submissions.length} submission${submissions.length === 1 ? '' : 's'}`);
@@ -449,3 +450,4 @@
   </script>
 </body>
 </html>
+``` 

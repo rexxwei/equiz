@@ -438,7 +438,7 @@ async function submitQuiz(autoSubmitted = false) {
   overlay.style.display = 'flex';
 
   try {
-    const response = await fetch('http://localhost:5000/submit-quiz', {
+    const response = await fetch('http://192.168.8.195:5000/submit-quiz', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(jsonData)
@@ -451,7 +451,7 @@ async function submitQuiz(autoSubmitted = false) {
     }
   } catch (err) {
     console.warn('Error sending to Python server:', err);
-    console.log('Make sure Python Flask server is running on http://localhost:5000');
+    console.log('Make sure Python Flask server is running on http://192.168.8.195:5000');
   } finally {
     overlay.style.display = 'none';
   }
