@@ -1,2 +1,2 @@
-# equiz
-equiz
+# eTest
+Online Test Platform
